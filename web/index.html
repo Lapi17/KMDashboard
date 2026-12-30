@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{.Title}}</title>
+<meta name="description" content="{{.Desc}}">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Desc}}">
+{{if .URL}}<meta property="og:url" content="{{.URL}}">{{end}}
+{{if not .Index}}<meta name="robots" content="noindex, nofollow">{{end}}
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v={{.V}}">
+<script type="application/json" id="cfg">{{.Config}}</script>
+<script src="assets/app.js?v={{.V}}" defer></script>
+</head>
+<body>
+<div id="page"></div>
+<noscript>JavaScript is required for the live charts.</noscript>
+</body>
+</html>

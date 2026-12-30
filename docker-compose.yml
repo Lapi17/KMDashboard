@@ -1,0 +1,24 @@
+services:
+  kmdashboard:
+    image: ghcr.io/lapi17/kmdashboard:latest
+    build: .
+    container_name: kmdashboard
+    restart: unless-stopped
+    ports:
+      - "${KMD_PUBLIC_PORT:-8811}:8080"   # public page: only this one may be reachable from the internet
+      - "${KMD_ADMIN_PORT:-8812}:8081"    # admin page: keep it on the home network
+    environment:
+      KMD_ADMIN_PASSWORD: "${KMD_ADMIN_PASSWORD:-}"   # empty: a generated password is written to the log
+      # Links: "Name|https://address|description|icon=🎬|check=http://192.168.0.10:8096", several separated by ;
+      KMD_LINKS: "${KMD_LINKS:-}"
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 100
+
+volumes:
+  data:
